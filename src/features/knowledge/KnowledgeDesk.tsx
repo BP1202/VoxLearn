@@ -52,6 +52,7 @@ import {
 } from '../../lib/knowledgeService';
 import {
   isSpeechRecognitionSupported,
+  pickPreferredFemaleVoice,
   startVoiceRecognition,
   stopCopilotSpeech,
 } from '../../lib/voiceService';
@@ -282,6 +283,9 @@ export function KnowledgeDesk() {
       .join(' ');
     const utterance = new SpeechSynthesisUtterance(fullText);
     utterance.lang = langCode;
+    const femaleVoice = pickPreferredFemaleVoice(langCode);
+    if (femaleVoice) utterance.voice = femaleVoice;
+    utterance.pitch = 1.06;
     utterance.rate = speechRate;
     window.speechSynthesis.speak(utterance);
   }

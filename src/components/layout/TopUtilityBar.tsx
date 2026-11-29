@@ -1,15 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   BookMarked,
+  Compass,
   Contrast,
   Menu,
   Moon,
   SlidersHorizontal,
+  Sparkles,
   Sun,
   X,
 } from 'lucide-react';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { useTheme } from '../../context/ThemeContext';
+import { useVoicyTour } from '../../context/VoicyTourContext';
+import { speakWithCallbacks, stopSpeaking } from '../../lib/voiceService';
 import type { NavSection } from '../../types/index.ts';
 
 const NAV_LINKS: { id: NavSection; label: string }[] = [
@@ -32,7 +36,21 @@ export function TopUtilityBar({
   const { fontScale, stepFontScale, highContrast, toggleHighContrast } =
     useAccessibility();
   const { theme, toggleTheme } = useTheme();
+  const { status, startTabTour, startFullTour, stopTour } = useVoicyTour();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [tourMenuOpen, setTourMenuOpen] = useState(false);
+  const tourMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!tourMenuOpen) return;
+    function onOutside(e: MouseEvent) {
+      if (tourMenuRef.current && !tourMenuRef.current.contains(e.target as Node)) {
+        setTourMenuOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', onOutside);
+    return () => document.removeEventListener('mousedown', onOutside);
+  }, [tourMenuOpen]);
 
   function handleNav(section: NavSection) {
     onNavigate(section);
@@ -72,6 +90,79 @@ export function TopUtilityBar({
       </div>
 
       <div className="top-bar-right">
+        <div className="top-voicy-wrap" ref={tourMenuRef}>
+          <button
+            type="button"
+            className={`top-voicy-tour-btn${status !== 'idle' ? ' active' : ''}`}
+            onClick={() => {
+              if (status !== 'idle') {
+                stopTour();
+                setTourMenuOpen(false);
+              } else {
+                const nextOpen = !tourMenuOpen;
+                setTourMenuOpen(nextOpen);
+                if (nextOpen) {
+                  speakWithCallbacks(
+                    "Hello! I'm Voicy, your VoxLearn guide. Choose Tour This Tab or Full App Tour!",
+                    'en-US'
+                  );
+                } else {
+                  stopSpeaking();
+                }
+              }
+            }}
+            title={status !== 'idle' ? 'Stop Voicy' : 'Start Voicy'}
+            aria-label={status !== 'idle' ? 'Stop Voicy' : 'Start Voicy'}
+            aria-expanded={tourMenuOpen}
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 6.5 12 18.5 19 6.5" />
+              <circle cx="12" cy="5.5" r="1.5" fill="currentColor" stroke="none" />
+            </svg>
+            <span className="top-a11y-label">{status !== 'idle' ? 'Stop Voicy' : 'Voicy'}</span>
+          </button>
+
+          {tourMenuOpen && status === 'idle' && (
+            <div className="top-voicy-dropdown" role="menu" aria-label="Voicy Tour Options">
+              <p className="top-voicy-dropdown-title">
+                Hi! I&apos;m <strong>Voicy</strong> — want a guided tour?
+              </p>
+              <button
+                type="button"
+                className="top-voicy-dropdown-item"
+                onClick={() => {
+                  setTourMenuOpen(false);
+                  startTabTour();
+                }}
+              >
+                <Compass size={14} />
+                <span>Tour This Tab</span>
+              </button>
+              <button
+                type="button"
+                className="top-voicy-dropdown-item"
+                onClick={() => {
+                  setTourMenuOpen(false);
+                  startFullTour();
+                }}
+              >
+                <Sparkles size={14} />
+                <span>Full App Tour</span>
+              </button>
+            </div>
+          )}
+        </div>
+
         <div
           className="top-a11y-group"
           role="group"
@@ -101,7 +192,7 @@ export function TopUtilityBar({
             type="button"
             className={`top-a11y-btn ${highContrast ? 'active' : ''}`}
             onClick={toggleHighContrast}
-            title="Toggle High-Contrast mode"
+            title="Toggle High-Contrast mode (for low vision or bright glare)"
             aria-label="Toggle High-Contrast mode"
             aria-pressed={highContrast}
           >
@@ -110,35 +201,35 @@ export function TopUtilityBar({
           </button>
           <button
             type="button"
-            className={`top-a11y-btn ${
-              activeSection === 'settings' ? 'active' : ''
-            }`}
-            onClick={() => handleNav('settings')}
-            title="Settings & Privacy"
-            aria-label="Open settings"
+            className="top-theme-btn"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
-            <SlidersHorizontal size={13} />
+            {theme === 'dark' ? (
+              <>
+                <Sun size={13} className="top-theme-icon sun" />
+                <span className="top-theme-label">Light</span>
+              </>
+            ) : (
+              <>
+                <Moon size={13} className="top-theme-icon moon" />
+                <span className="top-theme-label">Dark</span>
+              </>
+            )}
           </button>
         </div>
 
         <button
           type="button"
-          className="top-theme-btn"
-          onClick={toggleTheme}
-          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-          aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          className={`top-a11y-btn ${
+            activeSection === 'settings' ? 'active' : ''
+          }`}
+          onClick={() => handleNav('settings')}
+          title="Settings & Privacy"
+          aria-label="Open settings"
         >
-          {theme === 'dark' ? (
-            <>
-              <Sun size={13} className="top-theme-icon sun" />
-              <span className="top-theme-label">Light</span>
-            </>
-          ) : (
-            <>
-              <Moon size={13} className="top-theme-icon moon" />
-              <span className="top-theme-label">Dark</span>
-            </>
-          )}
+          <SlidersHorizontal size={13} />
         </button>
 
         <button

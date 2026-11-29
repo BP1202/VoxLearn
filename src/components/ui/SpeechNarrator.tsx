@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Volume2, VolumeX, Play, Pause } from 'lucide-react';
+import { pickPreferredFemaleVoice, resolveSpeechLang } from '../../lib/voiceService';
 import './SpeechNarrator.css';
 
 interface SpeechNarratorProps {
@@ -55,6 +56,11 @@ export function SpeechNarrator({
       if (window.speechSynthesis) {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
+        const langCode = resolveSpeechLang(text);
+        utterance.lang = langCode;
+        const femaleVoice = pickPreferredFemaleVoice(langCode);
+        if (femaleVoice) utterance.voice = femaleVoice;
+        utterance.pitch = 1.06;
         utterance.rate = rate;
 
         utterance.onstart = () => {
@@ -109,6 +115,11 @@ export function SpeechNarrator({
     } else {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
+      const langCode = resolveSpeechLang(text);
+      utterance.lang = langCode;
+      const femaleVoice = pickPreferredFemaleVoice(langCode);
+      if (femaleVoice) utterance.voice = femaleVoice;
+      utterance.pitch = 1.06;
       utterance.rate = rate;
 
       utterance.onstart = () => {

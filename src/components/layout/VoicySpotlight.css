@@ -1,0 +1,46 @@
+/* ============================================================
+   VoicySpotlight — Glowing highlight ring around explained UI
+   ============================================================ */
+
+.voicy-spotlight-ring {
+  position: fixed;
+  z-index: 250;
+  pointer-events: none;
+  border-radius: 16px;
+  border: 2.5px solid #8b5cf6;
+  box-shadow:
+    0 0 0 9999px rgba(8, 12, 24, 0.48),
+    0 0 0 5px rgba(139, 92, 246, 0.25),
+    0 0 28px rgba(124, 58, 237, 0.55);
+  transition:
+    top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: voicy-spotlight-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes voicy-spotlight-pulse {
+  0%, 100% {
+    border-color: #8b5cf6;
+    box-shadow:
+      0 0 0 9999px rgba(8, 12, 24, 0.48),
+      0 0 0 4px rgba(139, 92, 246, 0.22),
+      0 0 24px rgba(124, 58, 237, 0.5);
+  }
+  50% {
+    border-color: #a78bfa;
+    box-shadow:
+      0 0 0 9999px rgba(8, 12, 24, 0.48),
+      0 0 0 8px rgba(167, 139, 250, 0.35),
+      0 0 36px rgba(139, 92, 246, 0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voicy-spotlight-ring {
+    transition: none;
+    animation: none;
+  }
+}
+

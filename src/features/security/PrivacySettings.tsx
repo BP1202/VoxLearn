@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Lock,
   Cpu,
@@ -21,6 +21,13 @@ import {
   type FontScaleOption,
   type SpeechRateOption,
 } from '../../context/AccessibilityContext';
+import {
+  formatShortVoiceName,
+  getCuratedVoices,
+  getSavedVoiceName,
+  previewVoice,
+  setSavedVoiceName,
+} from '../../lib/voiceService';
 import './PrivacySettings.css';
 
 export function PrivacySettings() {
@@ -35,6 +42,27 @@ export function PrivacySettings() {
 
   const [isClearing, setIsClearing] = useState(false);
   const [clearedMessage, setClearedMessage] = useState<string | null>(null);
+  const [selectedVoice, setSelectedVoice] = useState<string | null>(() =>
+    getSavedVoiceName()
+  );
+  const [curatedVoices, setCuratedVoices] = useState<SpeechSynthesisVoice[]>(() =>
+    getCuratedVoices(5)
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const refreshVoices = () => setCuratedVoices(getCuratedVoices(5));
+    window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
+    return () => {
+      window.speechSynthesis.removeEventListener?.('voiceschanged', refreshVoices);
+    };
+  }, []);
+
+  function handleSelectVoice(voiceName: string | null) {
+    setSavedVoiceName(voiceName);
+    setSelectedVoice(voiceName);
+    previewVoice(voiceName, speechRate);
+  }
 
   async function handleClearAllData() {
     if (
@@ -132,7 +160,7 @@ export function PrivacySettings() {
           Accessibility &amp; Voice Preferences
         </h2>
 
-        <div className="privacy-modes-grid">
+        <div className="privacy-a11y-grid">
           <div className="privacy-mode-card">
             <div className="privacy-mode-name">Text Size &amp; Contrast</div>
             <p className="privacy-mode-desc">
@@ -185,6 +213,41 @@ export function PrivacySettings() {
                   onClick={() => setSpeechRate(rate)}
                 >
                   {rate}x
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="privacy-mode-card">
+            <div className="privacy-mode-name">
+              <Volume2 size={16} style={{ verticalAlign: 'middle', marginRight: 6 }} />
+              VoxLearn Voice
+            </div>
+            <p className="privacy-mode-desc">
+              Choose the voice used across Voicy, lesson narration, and Knowledge Desk.
+              Click any option to preview.
+            </p>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+              <button
+                type="button"
+                className={`btn btn-sm ${
+                  selectedVoice === null ? 'btn-primary' : 'btn-secondary'
+                }`}
+                onClick={() => handleSelectVoice(null)}
+              >
+                Auto (Female)
+              </button>
+              {curatedVoices.map((v) => (
+                <button
+                  key={v.name}
+                  type="button"
+                  className={`btn btn-sm ${
+                    selectedVoice === v.name ? 'btn-primary' : 'btn-secondary'
+                  }`}
+                  onClick={() => handleSelectVoice(v.name)}
+                  title={v.name}
+                >
+                  {formatShortVoiceName(v.name)}
                 </button>
               ))}
             </div>
