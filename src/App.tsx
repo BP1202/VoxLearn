@@ -1,7 +1,10 @@
 import { Suspense, lazy, useState } from 'react';
 import { AccessibilityProvider } from './context/AccessibilityContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { VoicyTourProvider } from './context/VoicyTourContext';
 import { AppShell } from './components/layout/AppShell';
+import { VoicySpotlight } from './components/layout/VoicySpotlight';
+import { VoicyExplainerOrb } from './components/layout/VoicyExplainerOrb';
 import { Dashboard } from './features/dashboard/Dashboard';
 import type { SavedAppRecord } from './types/appSpec';
 import type { NavSection, LearningModeId } from './types/index';
@@ -147,22 +150,26 @@ export default function App() {
   return (
     <ThemeProvider>
       <AccessibilityProvider>
-        <AppShell
-          activeSection={activeSection}
-          onNavigate={handleNavigate}
-          focusMode={focusMode}
-          onExitFocusMode={() => setFocusMode(false)}
-        >
-          <Suspense
-            fallback={
-              <div style={{ padding: 'var(--space-8)', textAlign: 'center', color: 'var(--text-muted)' }}>
-                Loading workspace...
-              </div>
-            }
+        <VoicyTourProvider activeSection={activeSection} onNavigate={handleNavigate}>
+          <AppShell
+            activeSection={activeSection}
+            onNavigate={handleNavigate}
+            focusMode={focusMode}
+            onExitFocusMode={() => setFocusMode(false)}
           >
-            {renderPage()}
-          </Suspense>
-        </AppShell>
+            <Suspense
+              fallback={
+                <div style={{ padding: 'var(--space-8)', textAlign: 'center', color: 'var(--text-muted)' }}>
+                  Loading workspace...
+                </div>
+              }
+            >
+              {renderPage()}
+            </Suspense>
+            <VoicySpotlight />
+            <VoicyExplainerOrb />
+          </AppShell>
+        </VoicyTourProvider>
       </AccessibilityProvider>
     </ThemeProvider>
   );

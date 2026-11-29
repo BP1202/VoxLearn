@@ -203,6 +203,11 @@ const FEMALE_VOICE_HINTS = [
   'aria',
   'jenny',
   'zira',
+  'ava',
+  'emma',
+  'michelle',
+  'natasha',
+  'clara',
   'samantha',
   'victoria',
   'karen',
@@ -213,6 +218,10 @@ const FEMALE_VOICE_HINTS = [
   'hazel',
   'libby',
   'sonia',
+  'kate',
+  'serena',
+  'veena',
+  'lekha',
   'female',
   'woman',
   'google uk english female',
@@ -223,10 +232,160 @@ const FEMALE_VOICE_HINTS = [
   'neerja',
 ];
 
+const MALE_VOICE_HINTS = [
+  'male',
+  'david',
+  'mark',
+  'george',
+  'daniel',
+  'guy',
+  'ryan',
+  'andrew',
+  'brian',
+  'christopher',
+  'eric',
+  'roger',
+  'steffan',
+  'ravi',
+  'hemant',
+  'prabhat',
+  'madhur',
+  'thomas',
+  'oliver',
+  'arthur',
+  'james',
+  'paul',
+];
+
+const VOICE_PREF_STORAGE_KEY = 'voxlearn_preferred_voice_v1';
+const A11Y_PREF_STORAGE_KEY = 'cs_accessibility_prefs_v1';
+
+export function getSavedSpeechRate(): number {
+  if (typeof window === 'undefined') return 1.0;
+  try {
+    const raw = window.localStorage.getItem(A11Y_PREF_STORAGE_KEY);
+    if (!raw) return 1.2;
+    const parsed = JSON.parse(raw) as { speechRate?: unknown };
+    if (
+      parsed.speechRate === 0.85 ||
+      parsed.speechRate === 1 ||
+      parsed.speechRate === 1.2
+    ) {
+      return parsed.speechRate;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return 1.0;
+}
+
+export function getSavedVoiceName(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return window.localStorage.getItem(VOICE_PREF_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setSavedVoiceName(voiceName: string | null): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (voiceName) {
+      window.localStorage.setItem(VOICE_PREF_STORAGE_KEY, voiceName);
+    } else {
+      window.localStorage.removeItem(VOICE_PREF_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function formatShortVoiceName(name: string): string {
+  return name
+    .replace(/^Microsoft\s+/i, '')
+    .replace(/^Google\s+UK\s+English\s+/i, 'UK ')
+    .replace(/^Google\s+US\s+English$/i, 'US English')
+    .replace(/^Google\s+/i, '')
+    .replace(/\s*Online\s*\(Natural\)/i, '')
+    .replace(/\s*-\s*English.*$/i, '')
+    .replace(/\s*\(.*?\)\s*/g, ' ')
+    .trim()
+    .slice(0, 28);
+}
+
+/**
+ * Returns up to `limit` (default 5) curated voices for Settings UI,
+ * prioritizing female and English voices first.
+ */
+export function getCuratedVoices(limit = 5): SpeechSynthesisVoice[] {
+  if (!isSpeechSynthesisSupported()) return [];
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return [];
+
+  const enVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
+  const pool = enVoices.length >= 3 ? enVoices : voices;
+
+  const scored = pool.map((v) => {
+    const lower = v.name.toLowerCase();
+    let score = 0;
+    if (FEMALE_VOICE_HINTS.some((h) => lower.includes(h))) score += 10;
+    if (lower.includes('natural') || lower.includes('google')) score += 4;
+    if (MALE_VOICE_HINTS.some((h) => lower.includes(h))) score -= 3;
+    return { voice: v, score };
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+
+  const seen = new Set<string>();
+  const result: SpeechSynthesisVoice[] = [];
+  for (const item of scored) {
+    if (seen.has(item.voice.name)) continue;
+    seen.add(item.voice.name);
+    result.push(item.voice);
+    if (result.length >= limit) break;
+  }
+  return result;
+}
+
+export function previewVoice(voiceName: string | null, rate = 1.0): void {
+  if (!isSpeechSynthesisSupported()) return;
+  try {
+    window.speechSynthesis.cancel();
+    window.setTimeout(() => {
+      const utt = new SpeechSynthesisUtterance(
+        "Hello! This is how I'll sound across VoxLearn."
+      );
+      const voices = window.speechSynthesis.getVoices();
+      const chosen = voiceName
+        ? voices.find((v) => v.name === voiceName) ?? null
+        : pickPreferredFemaleVoice('en-US');
+      if (chosen) {
+        utt.voice = chosen;
+        utt.lang = chosen.lang;
+      } else {
+        utt.lang = 'en-US';
+      }
+      utt.pitch = 1.06;
+      utt.rate = rate;
+      window.speechSynthesis.speak(utt);
+    }, 60);
+  } catch {
+    // Ignore playback errors
+  }
+}
+
 export function pickPreferredFemaleVoice(langCode: string): SpeechSynthesisVoice | null {
   if (!isSpeechSynthesisSupported()) return null;
   const voices = window.speechSynthesis.getVoices();
   if (!voices.length) return null;
+
+  // Respect user's explicitly selected voice across the entire app
+  const savedName = getSavedVoiceName();
+  if (savedName) {
+    const saved = voices.find((v) => v.name === savedName);
+    if (saved) return saved;
+  }
 
   const langPrefix = langCode.toLowerCase().split('-')[0];
   const matchingLang = voices.filter((v) =>
@@ -243,15 +402,7 @@ export function pickPreferredFemaleVoice(langCode: string): SpeechSynthesisVoice
   // Avoid obvious male voice names if possible
   const nonMale = pool.find((v) => {
     const lower = v.name.toLowerCase();
-    return (
-      !lower.includes('male') &&
-      !lower.includes('david') &&
-      !lower.includes('mark') &&
-      !lower.includes('george') &&
-      !lower.includes('daniel') &&
-      !lower.includes('guy') &&
-      !lower.includes('ryan')
-    );
+    return !MALE_VOICE_HINTS.some((hint) => lower.includes(hint));
   });
   return nonMale || pool[0] || null;
 }
@@ -265,7 +416,7 @@ export function speakCopilotReply(text: string, langCode = 'en-US'): void {
     const voice = pickPreferredFemaleVoice(langCode);
     if (voice) utterance.voice = voice;
     utterance.pitch = 1.06;
-    utterance.rate = 1.0;
+    utterance.rate = getSavedSpeechRate();
     window.speechSynthesis.speak(utterance);
   } catch {
     // Fail silently if browser blocks audio playback
@@ -291,28 +442,40 @@ export function speakWithCallbacks(
     return () => {};
   }
   let finished = false;
+  let timer: number | undefined;
   const finish = () => {
     if (finished) return;
     finished = true;
     callbacks?.onEnd?.();
   };
   try {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = langCode;
-    const voice = pickPreferredFemaleVoice(langCode);
-    if (voice) utterance.voice = voice;
-    utterance.pitch = 1.06;
-    utterance.rate = 1.0;
-    utterance.onstart = () => callbacks?.onStart?.();
-    utterance.onend = finish;
-    utterance.onerror = finish;
-    window.speechSynthesis.speak(utterance);
+    const synth = window.speechSynthesis;
+    const wasActive = synth.speaking || synth.pending;
+    if (wasActive) synth.cancel();
+
+    timer = window.setTimeout(() => {
+      if (finished) return;
+      try {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = langCode;
+        const voice = pickPreferredFemaleVoice(langCode);
+        if (voice) utterance.voice = voice;
+        utterance.pitch = 1.06;
+        utterance.rate = getSavedSpeechRate();
+        utterance.onstart = () => callbacks?.onStart?.();
+        utterance.onend = finish;
+        utterance.onerror = finish;
+        synth.speak(utterance);
+      } catch {
+        finish();
+      }
+    }, wasActive ? 70 : 0);
   } catch {
     finish();
   }
   return () => {
     finished = true;
+    if (timer !== undefined) window.clearTimeout(timer);
     stopSpeaking();
   };
 }
@@ -379,18 +542,15 @@ export function speakTextWithLanguage(
     if (cancelled) return;
     try {
       const langCode = resolveSpeechLang(text, options.language);
-      const langPrefix = langCode.split('-')[0].toLowerCase();
-      const voices = synth.getVoices();
-      const matchedVoice =
-        voices.find((v) => v.lang.toLowerCase() === langCode.toLowerCase()) ||
-        voices.find((v) => v.lang.toLowerCase().startsWith(langPrefix));
+      const matchedVoice = pickPreferredFemaleVoice(langCode);
 
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = matchedVoice ? matchedVoice.lang : langCode;
       if (matchedVoice) {
         utterance.voice = matchedVoice;
       }
-      utterance.rate = options.rate ?? 1.0;
+      utterance.pitch = 1.06;
+      utterance.rate = options.rate ?? getSavedSpeechRate();
 
       utterance.onstart = () => options.onStart?.();
       utterance.onend = () => options.onEnd?.();

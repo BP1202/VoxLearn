@@ -1,7 +1,7 @@
 /* Privacy & Settings page */
 .privacy {
   padding: 0;
-  max-width: 1200px;
+  max-width: 100%;
   margin: 0 auto;
   width: 100%;
 }
@@ -81,6 +81,19 @@
   grid-template-columns: 1fr 1fr;
   gap: var(--space-5);
   margin-bottom: var(--space-6);
+}
+
+.privacy-a11y-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+@media (max-width: 960px) {
+  .privacy-a11y-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .privacy-mode-card {
