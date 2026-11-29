@@ -272,7 +272,7 @@ export function Dashboard({
             <div className="home-action-body">
               <span className="home-action-kicker">Create Lesson</span>
               <strong>VoxLearn</strong>
-              <span>Visual stories, guides &amp; simulations</span>
+              <span>Stories, guides &amp; simulations</span>
             </div>
             <ArrowRight size={16} className="home-action-arrow" />
           </button>
