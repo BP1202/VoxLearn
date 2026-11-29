@@ -1,0 +1,173 @@
+/* ============================================================
+   StoryCraft AI — Global Styles
+   ============================================================ */
+
+@import './variables.css';
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* Reset Vite starter styles */
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  border: none;
+}
+
+/* ── Typography ─────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+p  { margin: 0; }
+ul { list-style: none; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+  font-size: 15px;
+}
+
+/* ── Utilities ──────────────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Focus ring ─────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── High-Contrast Accessibility Mode ───────────────────────── */
+[data-high-contrast="true"] {
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-base: #ffffff;
+  --text-primary: #020617;
+  --text-heading: #020617;
+  --text-secondary: #0f172a;
+  --text-muted: #1e293b;
+  --border: #0f172a;
+  --border-strong: #020617;
+}
+
+[data-high-contrast="true"] .app-main {
+  background-image: none;
+  background-color: #f8fafc;
+}
+
+[data-high-contrast="true"] .top-utility-bar,
+[data-high-contrast="true"] .home-welcome,
+[data-high-contrast="true"] .home-daily-challenge,
+[data-high-contrast="true"] .home-action-card,
+[data-high-contrast="true"] .home-continue-card,
+[data-high-contrast="true"] .home-empty-card,
+[data-high-contrast="true"] .sam-panel,
+[data-high-contrast="true"] .pf-player-header,
+[data-high-contrast="true"] .pf-engine-card,
+[data-high-contrast="true"] .pf-builder-card,
+[data-high-contrast="true"] .pf-curated-card,
+[data-high-contrast="true"] .cs-card,
+[data-high-contrast="true"] .cs-block-card,
+[data-high-contrast="true"] .cs-app-card,
+[data-high-contrast="true"] .cs-catalog-card,
+[data-high-contrast="true"] .cs-runtime-header,
+[data-high-contrast="true"] .cs-kpi-card,
+[data-high-contrast="true"] .cs-copilot-glass,
+[data-high-contrast="true"] .visual-shortcut-glass,
+[data-high-contrast="true"] .viewer,
+[data-high-contrast="true"] .create-step,
+[data-high-contrast="true"] .dashboard-quick,
+[data-high-contrast="true"] .dashboard-recent-card,
+[data-high-contrast="true"] .mode-card,
+[data-high-contrast="true"] .kd-card,
+[data-high-contrast="true"] .kd-reader-card {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 2px solid #0f172a !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

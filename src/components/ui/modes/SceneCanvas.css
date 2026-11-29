@@ -1,0 +1,867 @@
+/* SceneCanvas.css - Living 16:9 Cinematic Visual Stage */
+
+.scene-canvas-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 380px;
+  max-height: 520px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.45);
+  background: #090d16;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Ambient Backdrops by Archetype */
+.canvas-ambient-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.archetype-space .canvas-ambient-backdrop {
+  background: radial-gradient(circle at 50% 50%, rgba(30, 27, 75, 0.6) 0%, #030712 90%);
+}
+
+.archetype-tech .canvas-ambient-backdrop {
+  background: radial-gradient(circle at 50% 40%, rgba(15, 23, 42, 0.8) 0%, #020617 95%);
+}
+
+.archetype-biology .canvas-ambient-backdrop {
+  background: radial-gradient(circle at 50% 50%, rgba(6, 78, 59, 0.25) 0%, #022c22 90%);
+}
+
+.archetype-physics .canvas-ambient-backdrop {
+  background: radial-gradient(circle at 50% 50%, rgba(55, 48, 163, 0.35) 0%, #0a0a23 90%);
+}
+
+.archetype-process .canvas-ambient-backdrop {
+  background: radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.7) 0%, #0f172a 90%);
+}
+
+/* Cinematic Framing Overlay Guidelines */
+.cinema-guide {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  z-index: 10;
+  pointer-events: none;
+}
+.cinema-guide.corner-tl { top: 14px; left: 14px; border-right: 0; border-bottom: 0; }
+.cinema-guide.corner-tr { top: 14px; right: 14px; border-left: 0; border-bottom: 0; }
+.cinema-guide.corner-bl { bottom: 14px; left: 14px; border-right: 0; border-top: 0; }
+.cinema-guide.corner-br { bottom: 14px; right: 14px; border-left: 0; border-top: 0; }
+
+/* Stage Badge */
+.canvas-stage-badge {
+  position: absolute;
+  top: 14px;
+  left: 20px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-full);
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+/* In-Scene Interactive Prompt Hint */
+.canvas-interactive-hint {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-full);
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+
+/* Interactive Entity Spotlight Pill */
+.entity-spotlight-pill {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  background: rgba(30, 41, 59, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-full);
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: slideDown 0.25s ease-out;
+}
+
+.spotlight-close-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.spotlight-close-btn:hover {
+  color: white;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Visual Stage Global Container */
+.visual-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========================================================
+   ARCHETYPE 1: SPACE & ORBITAL VISUAL ENGINE
+   ======================================================== */
+.space-stage {
+  perspective: 900px;
+}
+
+.space-star-field {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 80px 120px, #e2e8f0, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 160px 70px, #cbd5e1, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 240px 190px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 320px 240px, #f8fafc, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 450px 110px, #93c5fd, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 580px 80px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 700px 220px, #fde047, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 800px 300px;
+  opacity: 0.6;
+}
+
+.sun-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 12;
+  transition: transform 0.2s ease;
+}
+
+.sun-core:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.sun-sphere {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbeb 0%, #fef08a 25%, #f59e0b 70%, #d97706 100%);
+  box-shadow: 0 0 35px #f59e0b, 0 0 70px rgba(245, 158, 11, 0.4);
+}
+
+.sun-corona {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.35) 0%, transparent 70%);
+  animation: pulseCorona 3s infinite alternate ease-in-out;
+}
+
+.sun-label {
+  position: absolute;
+  top: 105%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fde68a;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  pointer-events: none;
+}
+
+@keyframes pulseCorona {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  100% { transform: scale(1.2); opacity: 0.85; }
+}
+
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-1 {
+  width: 170px;
+  height: 170px;
+  animation: orbitSpin 14s linear infinite;
+}
+
+.orbit-2 {
+  width: 280px;
+  height: 280px;
+  animation: orbitSpin 26s linear infinite;
+}
+
+.orbit-3 {
+  width: 410px;
+  height: 410px;
+  animation: orbitSpin 48s linear infinite;
+}
+
+.is-paused .orbit-ring {
+  animation-play-state: paused;
+}
+
+@keyframes orbitSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.orbiting-planet {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.orbiting-planet:hover {
+  transform: translateX(-50%) scale(1.25);
+}
+
+.planet-mercury .planet-body {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e2e8f0 0%, #94a3b8 60%, #475569 100%);
+  box-shadow: 0 0 6px rgba(226, 232, 240, 0.5);
+}
+
+.planet-earth .planet-body {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #93c5fd 0%, #3b82f6 50%, #1e40af 90%);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.6);
+  position: relative;
+}
+
+.planet-moon {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  box-shadow: 0 0 4px #fff;
+}
+
+.planet-jupiter .planet-body {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fed7aa 0%, #ea580c 60%, #7c2d12 100%);
+  box-shadow: 0 0 16px rgba(234, 88, 12, 0.5);
+}
+
+.planet-tag {
+  margin-top: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* ========================================================
+   ARCHETYPE 2: TECH & NEURAL PIPELINE VISUAL ENGINE
+   ======================================================== */
+.tech-stage {
+  padding: 0 40px;
+}
+
+.tech-matrix-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.7;
+}
+
+.neural-pipeline-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 680px;
+  z-index: 10;
+}
+
+.tech-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  transition: all 0.2s ease;
+}
+
+.tech-column:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.column-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.node-cluster {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.neural-node {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 2px solid #93c5fd;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+}
+
+.output-node.active {
+  background: #10b981;
+  border-color: #6ee7b7;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
+}
+
+.synapse-stream {
+  position: relative;
+  flex: 1;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  margin: 0 10px;
+}
+
+.synapse-line {
+  width: 100%;
+  height: 2px;
+  background: rgba(99, 102, 241, 0.25);
+}
+
+.data-packet {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+  animation: streamFlow 2s linear infinite;
+}
+
+.data-packet.p2 { animation-delay: 0.6s; top: 30%; }
+.data-packet.p3 { animation-delay: 1.2s; top: 60%; }
+.data-packet.p4 { animation-delay: 0.3s; top: 20%; }
+.data-packet.p5 { animation-delay: 1.0s; top: 50%; }
+
+@keyframes streamFlow {
+  0% { left: 0%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.central-processor {
+  position: relative;
+}
+
+.processor-core {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.core-outer {
+  position: absolute;
+  inset: 0;
+  border: 2px dashed rgba(99, 102, 241, 0.6);
+  border-radius: 50%;
+  animation: coreRotate 12s linear infinite;
+}
+
+.core-inner {
+  position: absolute;
+  inset: 10px;
+  border: 1.5px solid rgba(139, 92, 246, 0.5);
+  border-radius: 50%;
+}
+
+.core-center-gem {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #818cf8 0%, #4f46e5 100%);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gem-icon {
+  color: white;
+}
+
+.node-caption {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #c7d2fe;
+}
+
+@keyframes coreRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ========================================================
+   ARCHETYPE 3: BIOLOGY & CELLULAR VISUAL ENGINE
+   ======================================================== */
+.bio-membrane-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cell-membrane {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  border-radius: 50% 60% 55% 65% / 60% 50% 65% 55%;
+  background: rgba(16, 185, 129, 0.08);
+  border: 3px solid rgba(52, 211, 153, 0.45);
+  box-shadow: 0 0 35px rgba(16, 185, 129, 0.25);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: membraneFloat 8s ease-in-out infinite alternate;
+}
+
+@keyframes membraneFloat {
+  0% { transform: scale(1) rotate(0deg); }
+  100% { transform: scale(1.03) rotate(2deg); }
+}
+
+.cell-nucleus {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #a7f3d0 0%, #059669 80%);
+  box-shadow: 0 0 25px rgba(5, 150, 105, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.nucleus-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #064e3b;
+  text-transform: uppercase;
+}
+
+.dna-spiral {
+  display: flex;
+  gap: 4px;
+}
+
+.dna-base {
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: #ecfdf5;
+  animation: dnaDance 1.5s ease-in-out infinite alternate;
+}
+.base-2 { animation-delay: 0.3s; }
+.base-3 { animation-delay: 0.6s; }
+
+@keyframes dnaDance {
+  0% { transform: scaleY(0.6); }
+  100% { transform: scaleY(1.2); }
+}
+
+.organelle.mito-1 {
+  position: absolute;
+  top: 24px;
+  left: 35px;
+  width: 48px;
+  height: 24px;
+  border-radius: 12px;
+  background: #f97316;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
+}
+
+.organelle.mito-2 {
+  position: absolute;
+  bottom: 24px;
+  right: 40px;
+  width: 40px;
+  height: 20px;
+  border-radius: 10px;
+  background: #06b6d4;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+/* ========================================================
+   ARCHETYPE 4: PHYSICS & QUANTUM ENGINE
+   ======================================================== */
+.quantum-field {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.atomic-nucleus {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f43f5e 0%, #be123c 100%);
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.6);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.electron-shell {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1.5px dashed rgba(168, 85, 247, 0.35);
+  border-radius: 50%;
+}
+
+.shell-1 {
+  width: 160px;
+  height: 160px;
+  animation: orbitSpin 8s linear infinite;
+}
+
+.shell-2 {
+  width: 270px;
+  height: 270px;
+  animation: orbitSpin 16s linear infinite reverse;
+}
+
+.electron {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #a855f7;
+  box-shadow: 0 0 10px #c084fc;
+}
+
+.quantum-wave-packet {
+  position: absolute;
+  bottom: 40px;
+  width: 80%;
+  max-width: 500px;
+  height: 50px;
+  opacity: 0.6;
+}
+
+.wave-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wave-path {
+  fill: none;
+  stroke: #38bdf8;
+  stroke-width: 2.5;
+  stroke-dasharray: 400;
+  animation: waveTravel 4s linear infinite;
+}
+
+.wave-path.harmonic {
+  stroke: #c084fc;
+  stroke-width: 1.5;
+  animation: waveTravel 6s linear infinite reverse;
+}
+
+@keyframes waveTravel {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 800; }
+}
+
+/* ========================================================
+   ARCHETYPE 5: PROCESS & FLOW PIPELINE VISUAL ENGINE
+   ======================================================== */
+.process-pipeline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 700px;
+  padding: 0 var(--space-4);
+  z-index: 10;
+}
+
+.pipeline-card {
+  position: relative;
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 140px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pipeline-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-light);
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.pipeline-card.active-focus {
+  border-color: var(--primary);
+  background: rgba(99, 102, 241, 0.18);
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.35);
+}
+
+.card-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  margin-bottom: 6px;
+}
+
+.card-badge.active {
+  background: var(--primary);
+  color: white;
+}
+
+.card-heading {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin: 0;
+  max-width: 130px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-sub {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 2px 0 0 0;
+}
+
+.pipeline-flow-arrow {
+  position: relative;
+  width: 40px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.arrow-pulse {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  box-shadow: 0 0 8px var(--primary-light);
+  animation: arrowTravel 1.8s infinite ease-in-out;
+}
+
+.arrow-pulse.delay {
+  animation-delay: 0.9s;
+}
+
+@keyframes arrowTravel {
+  0% { left: 0%; opacity: 0; }
+  50% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* ========================================================
+   CINEMATIC SUBTITLES OVERLAY
+   ======================================================== */
+.cinematic-subtitles-container {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 760px;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cinematic-subtitle-pill {
+  background: rgba(10, 15, 29, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 8px 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: subtitleFade 0.3s ease-out;
+}
+
+.subtitle-speaker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.subtitle-text {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #f8fafc;
+  margin: 0;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes subtitleFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .sun-corona,
+  .data-packet,
+  .core-outer,
+  .cell-membrane,
+  .dna-base,
+  .shell-1,
+  .shell-2,
+  .wave-path,
+  .arrow-pulse {
+    animation: none !important;
+  }
+}
+

@@ -1,0 +1,237 @@
+/* LessonMasteryFlow.css — End-of-lesson Speak & Read -> Quiz -> Teach It Back */
+
+.lmf-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+}
+
+.lmf-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.lmf-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-heading);
+}
+
+.lmf-sub {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.lmf-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lmf-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lmf-tab.active {
+  background: var(--accent-bg);
+  border-color: var(--primary);
+  color: var(--accent);
+}
+
+.lmf-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lmf-honest-note {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.lmf-word-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lmf-word-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--accent-border);
+  background: var(--bg-surface);
+  color: var(--text-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lmf-word-chip:hover {
+  background: var(--accent-bg);
+}
+
+.lmf-practice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lmf-quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lmf-quiz-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lmf-quiz-q {
+  font-size: 0.94rem;
+  color: var(--text-heading);
+}
+
+.lmf-quiz-opts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.lmf-quiz-opt {
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.lmf-quiz-opt:hover:not(:disabled) {
+  border-color: var(--accent-border);
+}
+
+.lmf-quiz-opt.correct {
+  border-color: var(--success);
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  font-weight: 700;
+}
+
+.lmf-quiz-opt.incorrect {
+  border-color: var(--danger);
+  background: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+}
+
+.lmf-quiz-feedback {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.lmf-quiz-summary {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lmf-summary-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #34d399;
+}
+
+.lmf-quiz-summary p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.lmf-teach-textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.lmf-teach-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.lmf-listening {
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+}
+
+.lmf-teach-feedback {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--accent-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lmf-teach-feedback p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.lmf-source-note {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.lmf-error {
+  font-size: 0.82rem;
+  color: var(--danger);
+  font-weight: 600;
+}
+

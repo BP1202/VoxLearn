@@ -1,0 +1,147 @@
+/* LessonAudioBar.css — Sticky sequential voiceover player */
+
+.lesson-audio-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid var(--accent-border);
+  box-shadow: var(--shadow-lg);
+}
+
+.lesson-audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lesson-audio-step-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lesson-audio-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.lesson-audio-icon-btn:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.lesson-audio-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lesson-audio-icon-btn.muted {
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.lesson-audio-select {
+  appearance: none;
+  -webkit-appearance: none;
+  max-width: 220px;
+  padding: 6px 26px 6px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--bg-muted);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lesson-audio-select option {
+  background-color: var(--bg-surface);
+  color: var(--text-heading);
+}
+
+.lesson-audio-speed-btn {
+  padding: 5px 9px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  color: var(--text-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lesson-audio-speed-btn:hover {
+  border-color: var(--accent-border);
+}
+
+.lesson-audio-counter {
+  margin-left: auto;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.lesson-audio-caption {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-muted);
+  border-left: 3px solid var(--border);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.lesson-audio-caption.active {
+  border-left-color: var(--primary);
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--text-heading);
+}
+
+.lesson-audio-section-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.lesson-audio-sentence {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .lesson-audio-select {
+    max-width: 150px;
+  }
+  .lesson-audio-caption {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+

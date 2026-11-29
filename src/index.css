@@ -1,0 +1,4 @@
+/* StoryCraft AI — entry point for styles */
+/* All base styles live in src/styles/global.css which imports variables.css */
+@import './styles/global.css';
+@import './styles/components.css';

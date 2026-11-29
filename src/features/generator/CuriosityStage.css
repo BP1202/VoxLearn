@@ -1,0 +1,301 @@
+/* CuriosityStage.css — Non-blocking Popover Overlay for Curiosity Mode */
+
+.curiosity-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgba(8, 10, 18, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.curiosity-stage {
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--accent-border);
+  box-shadow: var(--shadow-xl);
+}
+
+.curiosity-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.curiosity-status-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.curiosity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.curiosity-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.curiosity-progress-pill.ready {
+  background: var(--success-light);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: var(--success-text);
+}
+
+.curiosity-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.curiosity-download-track {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--bg-muted);
+  overflow: hidden;
+}
+
+.curiosity-download-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.curiosity-stream {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 270px;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-1);
+}
+
+.curiosity-bubble-row {
+  display: flex;
+}
+
+.curiosity-bubble-row.assistant {
+  justify-content: flex-start;
+}
+
+.curiosity-bubble-row.user {
+  justify-content: flex-end;
+}
+
+.curiosity-bubble {
+  max-width: 86%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.curiosity-bubble.assistant {
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.curiosity-bubble.user {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--text-heading);
+}
+
+.curiosity-speaker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.curiosity-bubble p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+/* 1-10 Mystery Pick Pills */
+.curiosity-mystery-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.curiosity-mystery-num {
+  padding: 10px 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--accent-border);
+  background: var(--bg-surface);
+  color: var(--text-heading);
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.curiosity-mystery-num:hover {
+  transform: translateY(-2px);
+  background: var(--accent-bg);
+  border-color: var(--primary);
+}
+
+.curiosity-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.curiosity-mic-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.curiosity-mic-btn {
+  width: 62px;
+  height: 62px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--accent-border);
+  background: linear-gradient(135deg, var(--primary) 0%, #6d28d9 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -6px rgba(124, 58, 237, 0.55);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.curiosity-mic-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.curiosity-mic-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.curiosity-mic-btn.listening {
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  border-color: rgba(248, 113, 113, 0.8);
+  animation: curiosityPulse 1.4s infinite ease-in-out;
+}
+
+@keyframes curiosityPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(239, 68, 68, 0);
+  }
+}
+
+.curiosity-mic-hint {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.curiosity-text-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.curiosity-text-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+}
+
+.curiosity-text-input::placeholder {
+  color: var(--text-muted);
+}
+
+.curiosity-text-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.curiosity-voice-error {
+  font-size: 0.82rem;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.curiosity-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.curiosity-spin {
+  animation: spin 1s linear infinite;
+}
+
+@media (max-width: 540px) {
+  .curiosity-stage {
+    padding: var(--space-4);
+  }
+  .curiosity-mystery-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+}

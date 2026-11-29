@@ -1,0 +1,327 @@
+/* CreateSpace AI — Multimodal App Copilot & Camera Modal Styles */
+
+.cs-copilot-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(238, 242, 255, 0.75) 100%
+  );
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: 0 10px 28px -12px rgba(99, 102, 241, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cs-copilot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.cs-copilot-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: var(--text-heading);
+}
+
+.cs-copilot-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.cs-copilot-settings {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cs-copilot-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.cs-copilot-lang select,
+.cs-mini-select {
+  border: none;
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  cursor: pointer;
+}
+
+.cs-mini-select {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+}
+
+.cs-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.cs-mini-pill.active {
+  background: var(--cs-accent-soft);
+  border-color: var(--cs-accent);
+  color: var(--cs-accent);
+}
+
+.cs-mini-consent {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.cs-copilot-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-copilot-tool-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-heading);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+
+.cs-copilot-tool-btn:hover:not(:disabled) {
+  border-color: var(--cs-accent);
+  color: var(--cs-accent);
+  transform: translateY(-1px);
+}
+
+.cs-copilot-tool-btn.listening {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+  animation: csPulseMic 1.2s infinite;
+}
+
+@keyframes csPulseMic {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+}
+
+.cs-copilot-text {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.cs-copilot-text:focus {
+  outline: none;
+  border-color: var(--cs-accent);
+  background: #ffffff;
+}
+
+.cs-copilot-send {
+  flex-shrink: 0;
+}
+
+.cs-copilot-offline-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #92400e;
+  background: rgba(255, 251, 235, 0.85);
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+}
+
+/* Proposal Confirmation Card */
+.cs-proposal-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid var(--cs-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cs-proposal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cs-proposal-actions-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cs-proposal-summary,
+.cs-proposal-answer {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-heading);
+  line-height: 1.45;
+}
+
+.cs-proposal-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.cs-proposal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.cs-proposal-confirm-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Camera Capture Modal */
+.cs-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  z-index: 200;
+}
+
+.cs-modal-glass {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cs-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cs-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-modal-title-wrap h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.cs-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.cs-modal-hint {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.cs-capture-stage {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-camera-video,
+.cs-camera-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs-capture-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(241, 245, 249, 0.65);
+  font-size: 0.84rem;
+}
+
+.cs-capture-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.cs-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
