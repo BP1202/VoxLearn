@@ -2,6 +2,8 @@
 
 **Turn knowledge into an experience.**
 
+**Try it out:** https://storycraft-ai-ccf0a.web.app
+
 VoxLearn is an offline-first, voice-assisted AI learning platform built with React, TypeScript, Vite, IndexedDB, and **Firebase AI Logic** hybrid inference (`firebase/ai` + `firebase/app-check`). Instead of static summaries or generic chat replies, VoxLearn transforms topics, notes, photos, and PDFs into interactive learning experiences, grounded document Q&A, and active-recall mastery challenges.
 
 Built for **#BuildHybridAI 2026 (Web / Chrome)**.
